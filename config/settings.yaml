@@ -1,0 +1,50 @@
+# Tech Pack Translator Configuration
+
+# OCR settings
+ocr:
+  engine: "paddleocr"           # Options: paddleocr, easyocr, tesseract
+  language: "en"                # OCR language
+  text_det_thresh: 0.05          # Text detection threshold (lower = more detections)
+  text_det_box_thresh: 0.1      # Bounding box threshold (lower = more boxes)
+  rec_batch_size: 8             # Recognition batch size
+
+# Image preprocessing
+preprocessing:
+  target_dpi: 300                 # Target DPI 
+  deskew: true                  # Auto-correct image skew
+  contrast_enhance: true        # Apply CLAHE contrast enhancement
+  denoise: true                 # Apply denoising
+  grayscale: true               # Convert to grayscale before OCR
+
+# Text merging
+merge:
+  x_gap_threshold: 0           # Max x-gap within a cell (0 = auto-detect)
+
+# Section detection
+section_detection:
+  keywords:                     # Keywords to locate "design pack" section
+    - "design pack"
+    - "design"
+    - "style description"
+    - "style info"
+    - "garment description"
+    - "product description"
+  expansion_ratio: 0.15         # Expand detected section by 15% vertically
+  fallback_top_ratio: 0.3       # If keyword not found, search top 30% of image
+
+# Translation
+translation:
+  provider: "google"            # Options: google, deepl, azure, custom
+  source_lang: "en"
+  target_lang: "zh-CN"
+  glossary_path: "config/glossary.json"
+  protect_patterns:             # Patterns to NOT translate
+    - '\d+\.?\d*\s*(cm|mm|in|inch|inches|m)'
+    - '\d+\.?\d*\s*x\s*\d+\.?\d*'
+    - '\b[A-Z]{2,6}-\d{2,8}\b'  # Style codes
+    - '^\d+$'                    # Pure numbers
+# Output
+output:
+  format: "json"                # Options: json, csv, annotated_image
+  save_annotated_image: true
+  output_dir: "output"

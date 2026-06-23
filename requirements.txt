@@ -1,0 +1,25 @@
+# Core dependencies
+paddlepaddle
+paddleocr
+opencv-python-headless>=4.5.0
+Pillow>=10.0.0
+numpy>=1.22.0
+
+# Translation
+deep-translator>=1.11.0
+googletrans==4.0.0rc1
+
+# Utilities
+pyyaml>=6.0
+
+# CLI
+click>=8.1.0
+
+# Testing
+pytest>=7.4.0
+
+# Optional: for custom translation model
+# transformers>=4.30.0
+# torch>=2.0.0
+# sentencepiece>=0.1.99
+paddlepaddle

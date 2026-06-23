@@ -1,0 +1,56 @@
+# Conda environment
+crystal/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output
+output/*
+!output/.gitkeep
+
+# Input (keep sample, ignore rest)
+input/*
+!input/.gitkeep
+
+# Environment
+.env
+.env.local
+
+# PaddleOCR models (downloaded at runtime)
+.paddleocr/
+~/.paddleocr/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Docker
+docker-compose.override.yml

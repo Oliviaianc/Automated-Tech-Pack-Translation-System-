@@ -1,0 +1,18 @@
+name: crystal
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - paddlepaddle
+      - paddleocr
+      - opencv-python-headless>=4.5.0
+      - Pillow>=10.0.0
+      - numpy>=1.22.0
+      - deep-translator>=1.11.0
+      - googletrans==4.0.0rc1
+      - pyyaml>=6.0
+      - click>=8.1.0
+      - pytest>=7.4.0
